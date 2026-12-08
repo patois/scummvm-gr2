@@ -1,0 +1,27 @@
+#!/usr/bin/expect -f
+# Credentials are public device defaults; environment overrides are supported.
+set timeout 600
+set password $env(SCUMMVM_GR2_PASSWORD)
+set login_attempts 0
+set sudo_attempts 0
+spawn -noecho {*}$argv
+expect {
+    -exact {[scummvm-gr2-sudo] } {
+        incr sudo_attempts
+        if {$sudo_attempts > 2} { puts stderr "sudo authentication failed"; exit 1 }
+        send -- "$password\r"
+        exp_continue
+    }
+    -re {(?i)password:[ \t]*$} {
+        incr login_attempts
+        if {$login_attempts > 2} { puts stderr "SSH authentication failed"; exit 1 }
+        send -- "$password\r"
+        exp_continue
+    }
+    timeout { puts stderr "SSH operation timed out"; exit 124 }
+    eof {
+        set result [wait]
+        if {[lindex $result 2] != 0} { exit 1 }
+        exit [lindex $result 3]
+    }
+}

@@ -1,0 +1,106 @@
+{
+  "model": "Raspberry Pi Compute Module 4 Rev 1.1",
+  "userspace": "Debian 12 aarch64, glibc 2.36",
+  "vendor_engine_sha256": "0be6f93707e8ce0e18837732a2795dafc8c8df395d169dc5e04623b7eb6297a4",
+  "display": {
+    "connector": "DSI-1",
+    "size": [
+      1024,
+      600
+    ],
+    "rotation_degrees": 180
+  },
+  "audio_card": "audioinjectorpi",
+  "spi": {
+    "device": "/dev/spidev0.1",
+    "mode": 0,
+    "bits": 8,
+    "hz": 8000000,
+    "latch_gpio": 8
+  },
+  "adc": {
+    "bus": "/dev/i2c-1",
+    "address": 16,
+    "channels": {
+      "CV1": 0,
+      "CV2": 1,
+      "FADER": 2,
+      "PHONES": 3,
+      "MASTER": 4
+    }
+  },
+  "button_bits": {
+    "SETTINGS": 0,
+    "PRESET": 1,
+    "PLAY": 2,
+    "REC": 3,
+    "SHIFT": 4,
+    "OP_PUSH": 7,
+    "PEQ": 24,
+    "MAC": 25,
+    "EFX": 32,
+    "MOD": 39,
+    "MIX": 40,
+    "ENV": 41,
+    "WIN": 46,
+    "FIL": 47
+  },
+  "encoder_bits": {
+    "TOP1": [
+      45,
+      44
+    ],
+    "TOP2": [
+      43,
+      42
+    ],
+    "TOP3": [
+      37,
+      36
+    ],
+    "TOP4": [
+      35,
+      34
+    ],
+    "TOP5": [
+      27,
+      26
+    ],
+    "OP": [
+      5,
+      6
+    ],
+    "RIGHT1": [
+      23,
+      22
+    ],
+    "RIGHT3": [
+      21,
+      20
+    ],
+    "RIGHT5": [
+      15,
+      14
+    ],
+    "RIGHT7": [
+      13,
+      12
+    ],
+    "RIGHT2": [
+      17,
+      16
+    ],
+    "RIGHT4": [
+      19,
+      18
+    ],
+    "RIGHT6": [
+      9,
+      8
+    ],
+    "RIGHT8": [
+      11,
+      10
+    ]
+  }
+}

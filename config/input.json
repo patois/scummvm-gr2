@@ -1,0 +1,39 @@
+{
+  "enabled": true,
+  "volume": {"enabled": true},
+  "screen": [1024, 600],
+  "touch": {
+    "device": "auto", "rotation": 0, "swap_xy": false,
+    "double_tap_radius_px": 24, "multi_finger_taps": true, "gesture_window_ms": 120
+  },
+  "panel": {
+    "enabled": true,
+    "pixels_per_step": 12,
+    "fine_pixels_per_step": 2,
+    "debounce_ms": 15,
+    "transitions_per_step": 4,
+    "buttons": {
+      "OP_PUSH": "BTN_LEFT",
+      "REC": "BTN_RIGHT",
+      "SETTINGS": "KEY_LEFTCTRL+KEY_F5",
+      "PRESET": "KEY_ESC",
+      "PLAY": "KEY_ENTER",
+      "SHIFT": "fine",
+      "PEQ": "KEY_UP",
+      "MAC": "KEY_DOWN",
+      "EFX": "KEY_LEFT",
+      "MOD": "KEY_RIGHT",
+      "MIX": "KEY_SPACE",
+      "ENV": "KEY_TAB",
+      "WIN": "KEY_BACKSPACE",
+      "FIL": "KEY_LEFTCTRL+KEY_F7"
+    },
+    "encoders": {
+      "OP": {"axis": "x", "sign": -1},
+      "TOP1": {"axis": "y", "sign": -1},
+      "TOP2": {"axis": "wheel", "sign": 1}
+    },
+    "recovery_buttons": ["PLAY", "PRESET"],
+    "recovery_seconds": 3
+  }
+}

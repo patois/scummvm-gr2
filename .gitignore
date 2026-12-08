@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.cache/
+build/
+dist/
+*.tar
+*.tar.gz
+*.deb
+*.so*
+*.log
+userdata/
