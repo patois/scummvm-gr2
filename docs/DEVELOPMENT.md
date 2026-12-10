@@ -5,8 +5,9 @@
 - `build-bundle.sh`: compile Debian12 ARM64 ScummVM with `--enable-vkeybd` in a
   separate build build machine, install its data/keyboard packs and collect a runtime bundle.
 
-- `host/build-in-ubuntu.sh`: guest-only Debian12 ARM64 chroot bootstrap and invocation
-  of `build-bundle.sh`; Ubuntu packages are not used in the runtime bundle.
+- `Dockerfile` and `build-container.sh`: pinned Debian12 ARM64 build environment
+  and invocation of `build.sh` / `build-bundle.sh`. See BUILDING.md for source
+  selection and upstream version updates.
 - `tools/collect-libs.py`: gather dependency closure, retaining native libc/GPU.
 - `tools/bundle.py`: manifest identity, hash verification, guarded extraction.
   Host installation refreshes deployment/input/volume sources in the extracted

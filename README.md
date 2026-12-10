@@ -232,3 +232,6 @@ bundles are not part of this source distribution.
 
 You must supply your own game files. Use `install-game.sh` with a local game
 archive; no games, saves or downloaded runtime artifacts belong in Git.
+
+Build environments, source selection, upstream updates and redistribution:
+see BUILDING.md. Canonical project name: scummvm-gr2.

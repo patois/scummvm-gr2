@@ -1,0 +1,27 @@
+Build workflow validation - 10 December 2026
+============================================
+Project: scummvm-gr2
+
+78 host tests pass.
+Shell and Python source syntax checks pass. Source archives have verified hash
+manifests and include native preparation/download/build scripts, installers,
+update instructions and optional Docker recipes. No application binary or
+prebuilt container image is included in source distribution.
+
+The Debian 12 ARM64 dependency environment was built and checked successfully
+using the pinned base-image digest and APT snapshot 20261201T000000Z. The native
+preparation script invokes those same dependency setup scripts, records package
+versions and refuses other OS/architecture baselines. Script help and malformed
+snapshot rejection are tested without system changes. A clean native-machine
+installation was not separately performed; container environment tests are build
+checks and do not establish physical instrument behavior.
+
+APT successfully downloaded and verified the pinned Debian source package
+2.7.0+dfsg-1 from the frozen package snapshot. Source .dsc SHA256:
+e5c15a2aa9e8f2ebd624504bd6a376e5c7b0c909c9b9ec817f03c8395588ea86.
+Source selection safety tests and build-script syntax checks pass. A full new
+ScummVM executable rebuild was not run for this build-infrastructure change.
+
+No new physical GR-2 acceptance is claimed for this infrastructure work. Existing
+hardware-validation records remain separate. Existing installed app IDs and user
+data locations are preserved. Temporary test images are not distributed.
