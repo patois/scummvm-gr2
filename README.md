@@ -7,6 +7,32 @@ endorsed by, or supported by Tasty Chips. For installation help, bug reports,
 and support, please contact this project’s maintainers rather than Tasty Chips.
 Use it at your own risk.
 
+## Host requirements for building
+
+- A dedicated Debian 12 (Bookworm) Linux ARM64/aarch64 build environment,
+  separate from the GR-2, with Bash, Python 3 (Debian 12 supplies 3.11)
+  and root/sudo access for builder preparation.
+
+- A writable checkout and space for downloaded inputs, dependency caches,
+  compiled objects and output bundles. Initial preparation/downloads need
+  network access to the configured Debian snapshot and upstream sources.
+
+- C/C++ compiler, Make, dpkg-dev, pkg-config, Python 3 and CA certificates;
+  SDL2 plus the ScummVM build dependencies installed by apt-get build-dep.
+  The preparation scripts enable Debian source repositories; the default build
+  uses the selected Debian ScummVM source package. Games are not required to
+  build. OpenSSH, expect and the deployment tar options below are required only
+  when using the remote installation helpers.
+
+- Run sudo bash prepare-build.sh only in that dedicated builder. It configures
+  the builder's APT sources and installs the dependencies; do not run it on the
+  instrument. tools/install-build-deps.sh contains the package list.
+
+- Optional container build: Docker able to run linux/arm64 containers, either
+  on an ARM64 host or with ARM64 emulation configured on another architecture.
+  Build the local image using this project's Docker recipe; native scripts are
+  the primary workflow. See BUILDING.md for commands and input selection.
+
 Standalone installer for running ScummVM on the GR-2 without changing its firmware,
 boot configuration or existing overlay filesystem.
 
@@ -49,7 +75,7 @@ kernel remain in use; the target must match the Debian 12 ARM64 baseline.
 
 ## Install and run
 
-Host requirements: Bash, Python 3, OpenSSH, `expect`, and `tar` with `--no-xattrs`
+Deployment host requirements: Bash, Python 3, OpenSSH, `expect`, and `tar` with `--no-xattrs`
 (supported by macOS's bundled tar).
 Target requirements include Python 3, systemd, util-linux (`flock` and `findmnt`), the existing
 native graphics/audio stack and a writable executable installation directory.
