@@ -1,5 +1,12 @@
 # ScummVM installer for GR-2
 
+## Unofficial software — not supported by Tasty Chips
+
+This software is an independent community project. It is not affiliated with,
+endorsed by, or supported by Tasty Chips. For installation help, bug reports,
+and support, please contact this project’s maintainers rather than Tasty Chips.
+Use it at your own risk.
+
 Standalone installer for running ScummVM on the GR-2 without changing its firmware,
 boot configuration or existing overlay filesystem.
 
