@@ -21,7 +21,7 @@ class ReleaseSourcesTests(unittest.TestCase):
         self.source.write_bytes(b'abc')
         (self.root/'example.dsc').write_text(
             'Source: example\nVersion: 1:2.0\nChecksums-Sha256:\n '
-            + hashlib.sha256(b'abc').hexdigest() + ' 3 example.tar.gz\nFiles:\n')
+            + hashlib.sha256(b'abc').hexdigest() + ' 3 example.tar.gz\nFiles:\n-----BEGIN PGP SIGNATURE-----\nVersion: GnuPG v2\n')
         self.expected = {'example=1:2.0'}
 
     def test_exact_package_and_digest(self):

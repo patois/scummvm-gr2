@@ -25,7 +25,7 @@ def verify_sources(output, expected):
     found = set()
     allowed = {'notices', 'packages.json'}
     for control in output.glob('*.dsc'):
-        lines = control.read_text().splitlines()
+        lines = control.read_text().split('-----BEGIN PGP SIGNATURE-----', 1)[0].splitlines()
         fields = dict(line.split(': ', 1) for line in lines if ': ' in line and not line.startswith(' '))
         spec = fields['Source'] + '=' + fields['Version']
         if spec not in expected or spec in found:
