@@ -268,3 +268,22 @@ archive; no games, saves or downloaded runtime artifacts belong in Git.
 
 Build environments, source selection, upstream updates and redistribution:
 see BUILDING.md. Canonical project name: scummvm-gr2.
+
+## Optional GR-2 Launcher integration
+
+Copy `tools/scummvm_manifest.py` to the installed ScummVM app directory.
+On the instrument, run the following command from that directory.
+
+```sh
+python3 scummvm_manifest.py .
+```
+
+Review the printed JSON and save it as `gr2-app.json` in the same directory.
+Preserve any custom manifest. The helper reads `data-dir`, checks for
+`current/bin/scummvm` and leaves the installation unchanged. The launcher
+runs ScummVM directly and owns panel input. Choose games inside ScummVM.
+The standalone installer and startup scripts remain independent.
+
+The helper comes from GR-2 Launcher revision `dad1beb`. Its
+[Careware license](docs/launcher-helper-license.txt) applies to the helper
+only in this repository.
