@@ -33,7 +33,7 @@ and all bundled libraries, and preserve the package copyright notices.
 
 ```sh
 python3 tools/bundle.py extract dist/scummvm-gr2.tar.gz build/release-check
-python3 tools/release-sources.py build/release-check/payload build/debian-sources
+python3 tools/release_sources.py build/release-check/payload build/debian-sources
 tar -C build -cf dist/scummvm-gr2-debian-sources.tar debian-sources
 python3 tools/export-source.py dist/scummvm-gr2-source.tar.gz
 (cd dist && for file in scummvm-gr2.tar.gz scummvm-gr2-source.tar.gz scummvm-gr2-debian-sources.tar; do

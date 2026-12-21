@@ -35,10 +35,10 @@ while queue:
         queue.append(Path(source))
 (root/'bundled-libraries.json').write_text(json.dumps(libraries,sort_keys=True,indent=2)+'\n')
 licenses=root/'licenses'; licenses.mkdir(exist_ok=True)
-for source in set(libraries.values()) | {'/usr/games/scummvm', '/usr/share/scummvm'}:
-    owner=subprocess.run(['dpkg-query','-S',source],text=True,capture_output=True)
-    if owner.returncode: continue
-    package=owner.stdout.split(': ',1)[0].split(':',1)[0]
-    notice=Path('/usr/share/doc')/package/'copyright'
-    if notice.is_file(): shutil.copy2(notice,licenses/(package+'.copyright'))
+from release_sources import owner
+packages = {owner(path).split(':')[0] for path in libraries.values()}
+for package in sorted(packages | {'scummvm', 'scummvm-data'}):
+    notice = Path('/usr/share/doc')/package/'copyright'
+    shutil.copy2(notice, licenses/(package+'.copyright'))
+shutil.copytree('/usr/share/common-licenses', licenses/'common-licenses')
 print(f'Bundled {len(libraries)} libraries; native libc and graphics stack retained.')

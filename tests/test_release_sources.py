@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 spec = importlib.util.spec_from_file_location('release_sources',
-        Path(__file__).resolve().parents[1]/'tools/release-sources.py')
+        Path(__file__).resolve().parents[1]/'tools/release_sources.py')
 release = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(release)
 

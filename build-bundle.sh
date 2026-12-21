@@ -105,9 +105,7 @@ LD_LIBRARY_PATH="$PAYLOAD/lib" python3 "$PAYLOAD/runtime-check.py" "$PAYLOAD"
 if [ -f "$SOURCE_CACHE/selection.json" ]; then
     cp "$SOURCE_CACHE/selection.json" "$PAYLOAD/selection.json"
 fi
-if [ -f /usr/local/share/port-build-packages.txt ]; then
-    cp /usr/local/share/port-build-packages.txt "$PAYLOAD/build-packages.txt"
-fi
+dpkg-query -W > "$PAYLOAD/build-packages.txt"
 python3 "$HERE/tools/bundle.py" seal "$PAYLOAD"
 mkdir -p -- "$(dirname -- "$OUTPUT")"
 tar -C "$WORK" -czf "$OUTPUT" payload
