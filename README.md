@@ -7,6 +7,16 @@ endorsed by, or supported by Tasty Chips. For installation help, bug reports,
 and support, please contact this project’s maintainers rather than Tasty Chips.
 Use it at your own risk.
 
+## ScummVM on the GR-2 display
+
+Select **Add Game** to browse for a game you own. Open **Global Options** to adjust the display, or press **FIL** to bring up the virtual keyboard. These screenshots show the ARM64 release at 1024 × 600 with an empty library.
+
+[![ScummVM launcher with Add Game highlighted beside an empty library](docs/screenshots/library.png)](docs/screenshots/library.png)
+
+| Adjust graphics settings | Enter text with the virtual keyboard |
+| --- | --- |
+| [![Global Options showing graphics mode, aspect ratio and fullscreen settings](docs/screenshots/graphics.png)](docs/screenshots/graphics.png) | [![Virtual keyboard open over the ScummVM launcher](docs/screenshots/keyboard.png)](docs/screenshots/keyboard.png) |
+
 ## Installing a release
 
 Download the ARM64 runtime `scummvm-gr2.tar.gz`, its `.sha256` sidecar and

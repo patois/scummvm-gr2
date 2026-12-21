@@ -62,3 +62,7 @@
 !tools/source_inputs.py
 !tools/release_sources.py
 !tests/test_release_sources.py
+!docs/screenshots/
+!docs/screenshots/library.png
+!docs/screenshots/graphics.png
+!docs/screenshots/keyboard.png
