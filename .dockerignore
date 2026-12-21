@@ -60,3 +60,5 @@
 !tools/install-build-deps.sh
 !tools/select-upstream.py
 !tools/source_inputs.py
+!tools/release-sources.py
+!tests/test_release_sources.py

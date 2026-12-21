@@ -7,6 +7,14 @@ endorsed by, or supported by Tasty Chips. For installation help, bug reports,
 and support, please contact this project’s maintainers rather than Tasty Chips.
 Use it at your own risk.
 
+## Installing a release
+
+Download the ARM64 runtime `scummvm-gr2.tar.gz`, its `.sha256` sidecar and
+`scummvm-gr2-source.tar.gz` for the installer. Verify checksums and extract
+the source archive. Keep the runtime and its sidecar together. Follow the
+installation instructions below from the extracted source directory.
+The Debian sources and notices are a separate download for rebuilds.
+
 ## Host requirements for building
 
 - A dedicated Debian 12 (Bookworm) Linux ARM64/aarch64 build environment,
@@ -252,7 +260,7 @@ ScummVM flags and SDL behavior are based on the official
 [command-line documentation](https://docs.scummvm.org/en/latest/advanced_topics/command_line.html)
 and [SDL2 documentation](https://wiki.libsdl.org/SDL2/README-linux).
 
-## Source-only distribution and required inputs
+## Source distribution and required inputs
 
 This repository contains conversion source and build/install tools, without
 ScummVM binaries, runtime libraries or games. On a separate Debian 12 ARM64

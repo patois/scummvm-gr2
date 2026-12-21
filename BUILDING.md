@@ -24,10 +24,27 @@ bundle. GrainBrick requires the original application directory; Pianoteq and
 SunVox use official binary inputs because their application sources are not
 available. Those exceptions are documented below and in the main README.
 
-The redistributable artifact is `dist/scummvm-gr2-source.tar.gz`: source, scripts,
-patches, build recipes and notices. No prebuilt container image, application
-binary or downloaded dependency is included. Generated runtime bundles stay
-local, outside source distribution and Git.
+## Preparing a release
+
+Build the pinned Debian version in a clean builder and keep its signed APT
+indexes available. Use a fresh destination for each release. The following
+commands verify the runtime, collect the precise source packages for ScummVM
+and all bundled libraries, and preserve the package copyright notices.
+
+```sh
+python3 tools/bundle.py extract dist/scummvm-gr2.tar.gz build/release-check
+python3 tools/release-sources.py build/release-check/payload build/debian-sources
+tar -C build -cf dist/scummvm-gr2-debian-sources.tar debian-sources
+python3 tools/export-source.py dist/scummvm-gr2-source.tar.gz
+(cd dist && for file in scummvm-gr2.tar.gz scummvm-gr2-source.tar.gz scummvm-gr2-debian-sources.tar; do
+  sha256sum "$file" > "$file.sha256"
+  sha256sum -c "$file.sha256"
+done)
+```
+
+Publish all three archives and their SHA-256 files together. Keep the runtime
+and source packages out of Git. The integration archive includes the installer,
+build flags and changes applied to the Debian sources by build-bundle.sh.
 
 ## Optional Docker recipes (built by the user)
 
